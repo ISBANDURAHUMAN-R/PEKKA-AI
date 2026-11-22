@@ -11,23 +11,23 @@ PEKKA AI is an autonomous decision-support system designed for monitoring critic
 
 ```mermaid
 flowchart TD
-    subgraph Ingestion["Telemetry Stream Ingestion"]
-        Sensors["18 Real-Time Sensor Feeds<br/>(DGA, Top-Oil & Winding Temp, Vibration)"] --> Harness["Java/Spring Boot Simulation Harness"]
-        Harness --> Ingest["FastAPI Ingestion Pipeline"]
+    subgraph Ingestion ["Telemetry Stream Ingestion"]
+        Sensors["18 Real-Time Sensor Feeds<br/>(DGA, Top-Oil &amp; Temp,<br/>Vibration Telemetry)"] --> Harness["Java/Spring Boot<br/>Simulation Harness"]
+        Harness --> Ingest["FastAPI Ingestion<br/>Pipeline"]
     end
-    subgraph Analytics["Dual-Layer Analytics"]
-        Ingest --> FE["Feature Engineering Engine"]
-        FE --> Rule["Rule-Based Safety Limits (Physical Bounds)"]
-        FE --> ML["Isolation Forest Anomaly Detector"]
-        FE --> RF["Random Forest Failure Classifier"]
+    subgraph Analytics ["Dual-Layer Analytics"]
+        Ingest --> FE["Feature Engineering<br/>Engine"]
+        FE --> Rule["Rule-Based Safety Limits<br/>(Physical Bounds)"]
+        FE --> ML["Isolation Forest<br/>Anomaly Detector"]
+        FE --> RF["Random Forest<br/>Failure Classifier"]
     end
-    subgraph Decision["Decision Support & Risk Engine"]
-        Rule --> Risk["Composite Disruption Risk Scoring (0–100)"]
+    subgraph Decision ["Decision Support & Risk Engine"]
+        Rule --> Risk["Composite Disruption<br/>Risk Scoring (0–100)"]
         ML --> Risk
         RF --> Risk
-        Risk --> Rec["Prescriptive Operator Recommendations"]
+        Risk --> Rec["Prescriptive Operator<br/>Recommendations"]
     end
-    Rec --> UI["React & Vite Operator Command Center"]
+    Rec --> UI["React & Vite Operator<br/>Command Center"]
 ```
 
 ## ❖ Key Features

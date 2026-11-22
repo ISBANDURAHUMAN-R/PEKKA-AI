@@ -11,23 +11,23 @@ PEKKA AI is an autonomous decision-support system designed for monitoring critic
 
 ```mermaid
 flowchart TD
-    subgraph Ingestion ["Telemetry Stream Ingestion"]
-        Sensors["18 Real-Time Sensor Feeds<br/>(DGA, Top-Oil &amp; Temp,<br/>Vibration Telemetry)"] --> Harness["Java/Spring Boot<br/>Simulation Harness"]
-        Harness --> Ingest["FastAPI Ingestion<br/>Pipeline"]
+    subgraph Ingestion ["&nbsp; Telemetry Stream Ingestion &nbsp;"]
+        Sensors["&nbsp; 18 Real-Time Feeds &nbsp;<br/>&nbsp; (DGA, Oil &amp; Temp, &nbsp;<br/>&nbsp; Vibration Telemetry) &nbsp;"] --> Harness["&nbsp; Java/Spring Boot &nbsp;<br/>&nbsp; Harness &nbsp;"]
+        Harness --> Ingest["&nbsp; FastAPI Ingestion &nbsp;<br/>&nbsp; Pipeline &nbsp;"]
     end
-    subgraph Analytics ["Dual-Layer Analytics"]
-        Ingest --> FE["Feature Engineering<br/>Engine"]
-        FE --> Rule["Rule-Based Safety Limits<br/>(Physical Bounds)"]
-        FE --> ML["Isolation Forest<br/>Anomaly Detector"]
-        FE --> RF["Random Forest<br/>Failure Classifier"]
+    subgraph Analytics ["&nbsp; Dual-Layer Analytics &nbsp;"]
+        Ingest --> FE["&nbsp; Feature Engineering &nbsp;<br/>&nbsp; Engine &nbsp;"]
+        FE --> Rule["&nbsp; Rule-Based Limits &nbsp;<br/>&nbsp; (Physical Bounds) &nbsp;"]
+        FE --> ML["&nbsp; Isolation Forest &nbsp;<br/>&nbsp; Anomaly Detector &nbsp;"]
+        FE --> RF["&nbsp; Random Forest &nbsp;<br/>&nbsp; Classifier &nbsp;"]
     end
-    subgraph Decision ["Decision Support & Risk Engine"]
-        Rule --> Risk["Composite Disruption<br/>Risk Scoring (0–100)"]
+    subgraph Decision ["&nbsp; Decision Support &amp; Risk Engine &nbsp;"]
+        Rule --> Risk["&nbsp; Composite Risk &nbsp;<br/>&nbsp; Scoring (0–100) &nbsp;"]
         ML --> Risk
         RF --> Risk
-        Risk --> Rec["Prescriptive Operator<br/>Recommendations"]
+        Risk --> Rec["&nbsp; Operator Action &nbsp;<br/>&nbsp; Recommendations &nbsp;"]
     end
-    Rec --> UI["React & Vite Operator<br/>Command Center"]
+    Rec --> UI["&nbsp; React &amp; Vite &nbsp;<br/>&nbsp; Command Center &nbsp;"]
 ```
 
 ## ❖ Key Features

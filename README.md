@@ -11,74 +11,16 @@
 ▣ Project Structure
 
 ```text
-```text
-PEKKA-AI/
-├── .github/
-│   └── workflows/
-├── app/
-│   ├── api/
-│   ├── detection/
-│   ├── ingestion/
-│   ├── prediction/
-│   ├── processing/
-│   ├── recommendation/
-│   ├── risk/
-│   ├── schemas/
-│   ├── storage/
-│   ├── config.py
-│   └── main.py
-├── assets/
-│   └── banner.png
-├── data/
-│   ├── model_evaluation_metrics.json
-│   └── synthetic_transformer_telemetry.csv
-├── frontend/
-│   └── pekka-ai/
-├── models/
-│   ├── failure_rf.joblib
-│   ├── isolation_forest.joblib
-│   ├── metadata.joblib
-│   └── scaler.joblib
-├── simulator/
-│   ├── pekka_backend/
-│   ├── src/
-│   ├── mvnw
-│   └── pom.xml
-├── tests/
-│   ├── conftest.py
-│   ├── test_anomaly_detection.py
-│   ├── test_end_to_end.py
-│   ├── test_feature_engineering.py
-│   ├── test_health.py
-│   ├── test_ml_pipeline.py
-│   ├── test_readings.py
-│   ├── test_risk_and_recommendations.py
-│   └── test_storage.py
-├── training/
-│   ├── evaluate_models.py
-│   ├── generate_dataset.py
-│   ├── run_pipeline.py
-│   ├── train_anomaly_model.py
-│   └── train_failure_model.py
-├── .env.example
-├── LICENSE
-├── README.md
-└── requirements.txt
-```
+*No explicit structure section.*
 ```
 
 ❖ Key Features
 
-- **18-Stream Telemetry Ingestion**: Continuous ingestion of live transformer telemetry including top-oil temperature, winding temperature, vibration, and dissolved gas analysis (DGA).
-- **Dual-Layer Anomaly Detection**: Combines rule-based physical safety limit validation with an Isolation Forest machine learning detector.
-- **Predictive Failure Classification**: Random Forest classifier trained to anticipate component degradation and failure modes.
-- **Composite Risk Scoring (0–100)**: Aggregates rule breaches, anomaly scores, and failure probabilities into an actionable risk index.
-- **Operator Command Center**: Interactive React and Vite web dashboard displaying telemetry charts, warning levels, and preventive recommendations.
-- **Java Telemetry Simulator**: Spring Boot simulation harness for reproducible stress testing across normal, warning, and critical scenarios.
+*List features here.*
 
 ➵ Quick Start
 
-
+*Fast start instructions.*
 
 ⌘ REST API
 
@@ -86,13 +28,44 @@ PEKKA-AI/
 
 ⬢ Technologies Used
 
-- **Backend & API**: Python 3.10+, FastAPI, Pydantic, Uvicorn
-- **Machine Learning & Data**: Scikit-Learn (Isolation Forest, Random Forest), Pandas, NumPy, Joblib
-- **Simulation Harness**: Java 17+, Spring Boot, Apache Maven
-- **Frontend**: React 18, Vite, Tailwind CSS
-- **Testing & CI**: Pytest, GitHub Actions
+*List tech.*
 
 ➴ System Architecture
+
+```mermaid
+flowchart TD
+    subgraph Ingestion ["Telemetry Ingestion"]
+        Sensors["18 Live\nSensor\nFeeds<br/>DGA,\nOil,\nTemp, Vib"] --> Harness["Java\nSpring\nBoot<br/>Simul\nator\nHarness"]
+        Harness --> Ingest["FastAPI\nIngestion<br\n/>Pipeline\n"]
+    end
+
+    subgraph Analytics ["Dual-Layer Analytics"]
+        Ingest --> FE["Feature\nEngineering<\nbr/>Engine\n"]
+        FE --> Rule["Rule-Based\nLimits<br\n/>Physical\nBounds"]
+        FE --> ML["Isolation\nForest<br/\n>Anomaly\nDetector"]
+        FE --> RF["Random\nForest<br/>Fa\nilure\nClassifier"]
+    end
+
+    subgraph Decision ["Decision &\nRisk\nEngine"]
+        Rule --> Risk["Composite\nRisk<br/>S\ncoring\n(0-100)"]
+        ML --> Risk
+        RF --> Risk
+        Risk --> Rec["Operator\nAction<br/>\nRecommendat\nions"]
+    end
+
+    Rec --> UI["React\nand\nVite<br/>Command\\nnCenter"]
+```
+
+```mermaid
+flowchart LR
+    Start["Stream Start"] --> Sim["Simulate\n18\nSensor<br/>Telemet\nry\nStreams"]
+    Sim --> Val["Validate\nSchema\nand<br/>Store\\nnReadings"]
+    Val --> Feat["Extract\nRolling<br/>\nThermal &\nGas\nFeatures"]
+    Feat --> Detect["Run Rule\nLimits\nand<br/>ML\nAnomaly\nModels"]
+    Detect --> Score["Compute\n0-100<br/>Co\nmposite\nRisk Score"]
+    Score --> Advise["Generate\nPreventive<\nbr/>Operato\nr\nActions"]
+    Advise --> Dash["Render\nLive\nAlerts<br/>in\nWeb\nDashboard"]
+```
 
 ```mermaid
 flowchart TD
@@ -131,13 +104,11 @@ flowchart LR
 
 ⟡ Requirements
 
-- Python 3.10 or higher
-- Java Development Kit (JDK) 17 or higher
-- Node.js 18 or higher
+*Specify requirements.*
 
 ▲ Installation
 
-
+*Installation steps.*
 
 ※ Developer
 

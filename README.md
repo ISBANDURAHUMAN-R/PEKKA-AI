@@ -1,78 +1,127 @@
+# ◈ PEKKA AI — Transformer Intelligence & Risk Monitoring
+
 <p align="center">
   <img src="assets/banner.png" alt="PEKKA-AI Banner" width="100%">
 </p>
 
-# ◈ PEKKA AI
+<p align="center">
+  An autonomous decision-support platform for real-time electrical transformer monitoring and predictive risk analysis.
+</p>
 
-[![CI](https://github.com/ISBANDURAHUMAN-R/PEKKA-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/ISBANDURAHUMAN-R/PEKKA-AI/actions)
+<p align="center">
+  <a href="https://github.com/ISBANDURAHUMAN-R/PEKKA-AI/actions">
+    <img src="https://github.com/ISBANDURAHUMAN-R/PEKKA-AI/actions/workflows/ci.yml/badge.svg" alt="CI">
+  </a>
+</p>
 
-## ◆ About the Project
-PEKKA AI is an autonomous decision-support system designed for monitoring critical electrical infrastructure with a focus on power grid transformers. It continuously processes 18 real-time sensor streams to detect operational anomalies, predict potential component failures, and calculate risk scores. The platform functions strictly as a human-in-the-loop decision-support tool, providing preventive recommendations while leaving operational switching decisions to qualified operators.
+---
+
+## ✴︎ About
+
+PEKKA AI is an autonomous decision-support system designed to monitor critical electrical infrastructure, focusing on power grid transformers.
+
+It processes 18 real-time sensor streams to identify operational anomalies, predict potential component failures, and calculate composite risk scores. The platform follows a human-in-the-loop approach, providing preventive recommendations while leaving operational switching decisions to qualified operators.
+
+## ❖ Key Features
+
+- **18-Stream Telemetry Ingestion:** Processes top-oil temperature, winding temperature, vibration, and dissolved gas analysis (DGA) data.
+- **Rule-Based Validation:** Checks telemetry against physical safety limits.
+- **AI Anomaly Detection:** Uses Isolation Forest to identify unusual operating patterns.
+- **Predictive Failure Classification:** Uses a Random Forest model to classify potential failure conditions.
+- **Composite Risk Scoring:** Calculates operational disruption risk on a scale of 0–100.
+- **Operator Command Center:** Interactive dashboard with telemetry charts, warning levels, and recommendations.
+- **Java Simulation Harness:** Generates reproducible normal, warning, and critical operating scenarios.
+- **Human-in-the-Loop:** Supports operator decisions without automatically controlling electrical switching.
+
+## ➴ System Architecture
 
 ```mermaid
 flowchart TD
-    subgraph Ingestion ["&nbsp; Telemetry Stream Ingestion &nbsp;"]
-        Sensors["&nbsp; 18 Real-Time Feeds &nbsp;<br/>&nbsp; (DGA, Oil &amp; Temp, &nbsp;<br/>&nbsp; Vibration Telemetry) &nbsp;"] --> Harness["&nbsp; Java/Spring Boot &nbsp;<br/>&nbsp; Harness &nbsp;"]
-        Harness --> Ingest["&nbsp; FastAPI Ingestion &nbsp;<br/>&nbsp; Pipeline &nbsp;"]
-    end
-    subgraph Analytics ["&nbsp; Dual-Layer Analytics &nbsp;"]
-        Ingest --> FE["&nbsp; Feature Engineering &nbsp;<br/>&nbsp; Engine &nbsp;"]
-        FE --> Rule["&nbsp; Rule-Based Limits &nbsp;<br/>&nbsp; (Physical Bounds) &nbsp;"]
-        FE --> ML["&nbsp; Isolation Forest &nbsp;<br/>&nbsp; Anomaly Detector &nbsp;"]
-        FE --> RF["&nbsp; Random Forest &nbsp;<br/>&nbsp; Classifier &nbsp;"]
-    end
-    subgraph Decision ["&nbsp; Decision Support &amp; Risk Engine &nbsp;"]
-        Rule --> Risk["&nbsp; Composite Risk &nbsp;<br/>&nbsp; Scoring (0–100) &nbsp;"]
-        ML --> Risk
-        RF --> Risk
-        Risk --> Rec["&nbsp; Operator Action &nbsp;<br/>&nbsp; Recommendations &nbsp;"]
-    end
-    Rec --> UI["&nbsp; React &amp; Vite &nbsp;<br/>&nbsp; Command Center &nbsp;"]
+    A["18 Real-Time Sensor Streams"] --> B["Java Spring Boot Simulator"]
+    B --> C["FastAPI Ingestion Pipeline"]
+
+    C --> D["Feature Engineering"]
+
+    D --> E["Rule-Based Physical Limits"]
+    D --> F["Isolation Forest Anomaly Detection"]
+    D --> G["Random Forest Classification"]
+
+    E --> H["Composite Risk Scoring"]
+    F --> H
+    G --> H
+
+    H --> I["Risk Score 0–100"]
+    I --> J["Operator Recommendations"]
+    J --> K["React and Vite Dashboard"]
+
+    K --> L["Telemetry Charts"]
+    K --> M["Warning Levels"]
+    K --> N["Decision Support"]
 ```
 
-## ❖ Key Features
-- Ingestion pipeline for 18 live telemetry streams including top-oil temperature, winding temperature, vibration, and dissolved gas analysis (DGA).
-- Dual-layer anomaly detection utilizing rule-based physical safety limit validation and an Isolation Forest machine learning model.
-- Predictive failure classification engine powered by a Random Forest algorithm.
-- 0 to 100 composite operational disruption risk scoring engine.
-- Interactive operator web dashboard displaying telemetry charts, warning levels, and operational recommendations.
-- Java-based telemetry simulation harness for reproducible stress testing across normal, warning, and critical scenarios.
-
 ## ⬢ Technologies Used
-- Python 3.10+
-- FastAPI
-- Scikit-Learn
-- Pandas & NumPy
-- Java 17+ (Spring Boot Simulator)
-- React 18
-- Vite
-- Tailwind CSS
 
-## § Requirements
+- **Backend:** Python 3.10+, FastAPI
+- **Machine Learning:** Scikit-Learn
+- **Data Processing:** Pandas, NumPy
+- **Simulator:** Java 17+, Spring Boot
+- **Frontend:** React 18, Vite
+- **Styling:** Tailwind CSS
+
+## ⟡ Requirements
+
 - Python 3.10 or higher
 - Java Development Kit (JDK) 17 or higher
 - Node.js 18 or higher
+- Maven
 
-## ▲ Installation & Execution
+## ▲ Installation
+
+**1. Start the Backend**
+
 ```bash
-# 1. Run Backend
 cd backend
 python -m venv .venv
-source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+```
+
+Activate the environment:
+
+```bash
+# Windows
+.venv\Scripts\activate
+
+# Linux / macOS
+source .venv/bin/activate
+```
+
+Install dependencies and start the API:
+
+```bash
 pip install -r requirements.txt
 uvicorn main:app --reload --port 8001
+```
 
-# 2. Run Java Simulator
+**2. Run the Java Simulator**
+
+```bash
 cd ../simulator
 mvn clean test-compile
 mvn exec:java -Dexec.mainClass="com.pekka.simulator.SimulatorApplication"
+```
 
-# 3. Run Frontend
+**3. Start the Frontend**
+
+```bash
 cd ../frontend/pekka-ai
 npm install
 npm run dev
 ```
 
 ## ※ Developer
-Developer: ISBANDU RAHUMAN R  
-GitHub: https://github.com/ISBANDURAHUMAN-R
+
+**Created, Developed & Owned by Isbandu Rahuman R**
+
+GitHub: [ISBANDURAHUMAN-R](https://github.com/ISBANDURAHUMAN-R)
+
+
+PEKKA AI is an independently developed transformer monitoring and predictive risk decision-support platform.

@@ -8,10 +8,13 @@
   An autonomous decision-support platform for real-time electrical transformer monitoring and predictive risk analysis.
 </p>
 
+
 <p align="center">
-  <a href="https://github.com/ISBANDURAHUMAN-R/PEKKA-AI/actions">
-    <img src="https://github.com/ISBANDURAHUMAN-R/PEKKA-AI/actions/workflows/ci.yml/badge.svg" alt="CI">
-  </a>
+  <img src="https://img.shields.io/badge/AI-Machine_Learning-8A2BE2?style=for-the-badge" alt="Machine Learning">
+  <img src="https://img.shields.io/badge/Anomaly-Detection-DC143C?style=for-the-badge" alt="Anomaly Detection">
+  <img src="https://img.shields.io/badge/Predictive-Maintenance-008080?style=for-the-badge" alt="Predictive Maintenance">
+  <img src="https://img.shields.io/badge/Real--Time-Telemetry-2563EB?style=for-the-badge" alt="Real Time Telemetry">
+  <img src="https://img.shields.io/badge/Human--in--the--Loop-Decision_Support-2E8B57?style=for-the-badge" alt="Human in the Loop">
 </p>
 
 ---
